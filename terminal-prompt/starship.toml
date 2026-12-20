@@ -1,0 +1,134 @@
+# Tokyo Warm — portable Starship prompt
+add_newline = true
+format = '$username$hostname$directory$shlvl$git_branch$git_commit$git_status$git_state$conda$python$nodejs$kubernetes$aws$terraform$docker_context$jobs$cmd_duration$status$line_break$character'
+
+[username]
+# Add local aliases here if needed.
+show_always = true
+format = '[$user@]($style)'
+style_user = '#787FA6'
+style_root = 'bold #F7768E'
+
+[hostname]
+ssh_only = false
+trim_at = '.'
+ssh_symbol = ''
+format = '[$hostname]($style) '
+style = '#787FA6'
+# Add local aliases here if needed.
+
+[directory]
+format = '[$path]($style)[$read_only]($read_only_style) '
+style = 'bold #7AA2F7'
+truncation_length = 3
+truncate_to_repo = false
+truncation_symbol = '…/'
+read_only = ' ro'
+read_only_style = '#E0AF68'
+
+[shlvl]
+disabled = true
+threshold = 2
+format = '[sh:$shlvl]($style) '
+style = '#565F89'
+
+[git_branch]
+symbol = ' '
+format = '[$symbol$branch]($style) '
+style = '#7AA2F7'
+truncation_length = 24
+only_attached = true
+
+[git_commit]
+only_detached = true
+commit_hash_length = 7
+format = '[HEAD:$hash]($style) '
+style = '#7AA2F7'
+
+[git_status]
+format = '($all_status$ahead_behind)'
+staged = '[+$count](#E0AF68) '
+modified = '[!$count](#E0AF68) '
+untracked = '[?$count](#E0AF68) '
+deleted = '[-$count](#E0AF68) '
+renamed = '[r$count](#E0AF68) '
+typechanged = '[t$count](#E0AF68) '
+stashed = '[≡$count](#787FA6) '
+conflicted = '[×$count](bold #F7768E) '
+ahead = '[↑$count](#787FA6) '
+behind = '[↓$count](#787FA6) '
+diverged = '[↑$ahead_count ↓$behind_count](#787FA6) '
+up_to_date = ''
+
+[git_state]
+format = '[$state( $progress_current/$progress_total)]($style) '
+style = 'bold #F7768E'
+rebase = 'rebase'
+merge = 'merge'
+revert = 'revert'
+cherry_pick = 'cherry-pick'
+bisect = 'bisect'
+am = 'am'
+am_or_rebase = 'am/rebase'
+
+[conda]
+ignore_base = true
+format = '[conda:$environment]($style) '
+style = '#73DACA'
+
+[python]
+format = '([py:$virtualenv]($style) )'
+style = '#73DACA'
+detect_extensions = []
+detect_files = []
+detect_folders = []
+
+[nodejs]
+format = '[node:$version]($style) '
+version_format = '${raw}'
+style = '#73DACA'
+not_capable_style = '#F7768E'
+
+[kubernetes]
+disabled = false
+format = '[k8s:$context(/$namespace)]($style) '
+style = '#B5A181'
+# Replace with explicit real production context names after verifying kubeconfig.
+[[kubernetes.contexts]]
+context_pattern = '^prod(uction)?$'
+style = 'bold #F7768E'
+
+[aws]
+format = '([aws:$profile]($style) )'
+style = '#E0AF68'
+
+[terraform]
+format = '[tf:$workspace]($style) '
+style = '#BB9AF7'
+
+[docker_context]
+only_with_files = false
+format = '[docker:$context]($style) '
+style = '#E0AF68'
+
+[jobs]
+symbol_threshold = 1
+number_threshold = 1
+format = '[jobs:$number]($style) '
+style = '#787FA6'
+
+[cmd_duration]
+min_time = 2000
+show_milliseconds = true
+format = '[$duration]($style) '
+style = '#787FA6'
+
+[status]
+disabled = false
+format = '[exit:$status]($style) '
+style = 'bold #F7768E'
+
+[character]
+success_symbol = '[❯](bold #BB9AF7)'
+error_symbol = '[❯](bold #F7768E)'
+vimcmd_symbol = '[❮](bold #73DACA)'
